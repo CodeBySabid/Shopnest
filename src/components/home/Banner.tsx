@@ -17,7 +17,7 @@ export default function Banner() {
                 href="/products?category=fashion"
                 className="btn btn-sm bg-white text-primary hover:bg-white/90 gap-2"
               >
-                Shop Now <ArrowRight size={14} />
+                Shop Now <ArrowRight className="rounded-full" size={14} />
               </Link>
             </div>
           </div>

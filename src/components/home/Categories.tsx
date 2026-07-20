@@ -12,7 +12,7 @@ const categories = [
 export default function Categories() {
   return (
     <section className="py-16 container mx-auto px-4">
-      <div className="text-center mb-10 text-white">
+      <div className="text-center mb-10">
         <h2 className="text-3xl font-bold">Shop by Category</h2>
         <p className="mt-2">
           Find exactly what you are looking for

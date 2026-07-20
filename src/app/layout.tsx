@@ -27,7 +27,7 @@ export default function RootLayout({
           <ThemeProvider>
             <div className="min-h-screen flex flex-col text-base-content">
               <Navbar />
-              <main className="flex-1">{children}</main>
+              <main className="flex-1 bg-base-300">{children}</main>
               <Footer />
             </div>
           </ThemeProvider>
