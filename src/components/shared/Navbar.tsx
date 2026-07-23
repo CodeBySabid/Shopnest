@@ -84,7 +84,7 @@ export default function Navbar() {
             </div>
 
             {/* Right Side */}
-            <div className="navbar-end gap-2">
+            <div className="navbar-end gap-2 max-sm:gap-0">
                 {/* Dark/Light Toggle */}
                 {mounted && (
                     <button

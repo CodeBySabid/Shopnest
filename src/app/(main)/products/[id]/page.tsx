@@ -6,6 +6,7 @@ import axiosPublic from "@/lib/axios";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import ProductImages from "@/components/products/details/ProductImages";
+import ProductInfo from "@/components/products/details/ProductInfo";
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
@@ -50,7 +51,7 @@ export default function ProductDetailsPage() {
   }
 
   return (
-    <div className="container bg-white mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8">
 
       {/* Back Button */}
       <Link href="/products" className="btn btn-ghost btn-sm gap-2 mb-6">
@@ -67,6 +68,7 @@ export default function ProductDetailsPage() {
           {/* Product Image + Info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <ProductImages image={data.image} name={data.name} />
+            <ProductInfo product={data} />
           </div>
         </div>
       </div>
