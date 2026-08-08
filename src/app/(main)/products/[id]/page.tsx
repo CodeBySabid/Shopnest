@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import ProductImages from "@/components/products/details/ProductImages";
 import ProductInfo from "@/components/products/details/ProductInfo";
+import ProductTabs from "@/components/products/details/ProductTabs";
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
@@ -70,6 +71,12 @@ export default function ProductDetailsPage() {
             <ProductImages image={data.image} name={data.name} />
             <ProductInfo product={data} />
           </div>
+
+          {/* Tabs */}
+          <ProductTabs
+            description={data.description}
+            reviewCount={data.reviewCount}
+          />
         </div>
       </div>
     </div>
