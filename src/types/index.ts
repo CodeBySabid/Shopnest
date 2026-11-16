@@ -19,8 +19,14 @@ export interface User {
 }
 
 export interface CartItem {
-    product: Product;
-    quantity: number;
+  _id: string;
+  name: string;
+  price: number;
+  originalPrice: number;
+  image: string;
+  category: string;
+  stock: number;
+  quantity: number;
 }
 
 export interface Order {

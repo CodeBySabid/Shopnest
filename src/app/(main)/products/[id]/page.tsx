@@ -8,6 +8,7 @@ import { ArrowLeft } from "lucide-react";
 import ProductImages from "@/components/products/details/ProductImages";
 import ProductInfo from "@/components/products/details/ProductInfo";
 import ProductTabs from "@/components/products/details/ProductTabs";
+import SimilarProducts from "@/components/products/details/SimilarProducts";
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
@@ -77,7 +78,19 @@ export default function ProductDetailsPage() {
             description={data.description}
             reviewCount={data.reviewCount}
           />
+
         </div>
+
+        {/* Right - Similar Products */}
+        <div className="lg:col-span-1">
+          <div className="card bg-base-100 shadow-md p-4 sticky top-20">
+            <SimilarProducts
+              category={data.category}
+              currentProductId={data._id}
+            />
+          </div>
+        </div>
+
       </div>
     </div>
   );
