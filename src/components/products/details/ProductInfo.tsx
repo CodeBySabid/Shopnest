@@ -1,5 +1,6 @@
 "use client";
 
+import { useCart } from '@/context/CartContext';
 import { Heart, Minus, Plus, ShoppingCart } from 'lucide-react';
 import React, { useState } from 'react';
 
@@ -9,6 +10,7 @@ interface ProductInfoProps {
         name: string;
         price: number;
         originalPrice: number;
+        image: string;
         category: string;
         rating: number;
         reviewCount: number;
@@ -21,6 +23,19 @@ interface ProductInfoProps {
 const ProductInfo = ({product} : ProductInfoProps) => {
     const [quantity, setQuantity] = useState(1);
     const [paymentOption, setPaymentOption] = useState<"cash" | "emi" > ("cash");
+    const {addToCart} = useCart();
+
+    const handleAddToCart = () => {
+      addToCart({
+        _id: product._id,
+        name: product.name,
+        price: product.price,
+        originalPrice: product.originalPrice,
+        image: product.image,
+        category: product.category,
+        stock: product.stock,
+      })
+    }
 
     const discount = Math.round(
         ((product.originalPrice - product.price) / product.originalPrice) * 100
@@ -177,6 +192,7 @@ const ProductInfo = ({product} : ProductInfoProps) => {
 
         {/* Add to Cart */}
         <button
+          onClick={handleAddToCart}
           className="btn btn-primary flex-1 gap-2"
           disabled={product.stock === 0}
         >

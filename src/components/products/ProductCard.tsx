@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ShoppingCart, Heart } from "lucide-react";
+import { useCart } from "@/context/CartContext";
+import toast from "react-hot-toast";
 
 interface Product {
   _id: string;
@@ -17,9 +19,25 @@ interface Product {
 }
 
 export default function ProductCard({ product }: { product: Product }) {
+  const { addToCart } = useCart();
+
   const discount = Math.round(
     ((product.originalPrice - product.price) / product.originalPrice) * 100
   );
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    addToCart({
+      _id: product._id,
+      name: product.name,
+      price: product.price,
+      originalPrice: product.originalPrice,
+      image: product.image,
+      category: product.category,
+      stock: product.stock,
+    });
+    toast.success("Added to cart");
+  }
 
   return (
     <div className="card bg-base-100 shadow-md hover:shadow-xl transition-all duration-300 group relative">
@@ -67,11 +85,10 @@ export default function ProductCard({ product }: { product: Product }) {
             {[1, 2, 3, 4, 5].map((star) => (
               <span
                 key={star}
-                className={`text-sm ${
-                  star <= Math.round(product.rating)
+                className={`text-sm ${star <= Math.round(product.rating)
                     ? "text-warning"
                     : "text-base-300"
-                }`}
+                  }`}
               >
                 ★
               </span>
@@ -100,7 +117,9 @@ export default function ProductCard({ product }: { product: Product }) {
         )}
 
         {/* Add to Cart */}
-        <button className="btn btn-primary btn-sm mt-2 gap-2 w-full">
+        <button
+          onClick={handleAddToCart}
+          className="btn btn-primary btn-sm mt-2 gap-2 w-full">
           <ShoppingCart size={16} />
           Add to Cart
         </button>

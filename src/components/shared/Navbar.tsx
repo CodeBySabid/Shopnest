@@ -7,6 +7,7 @@ import { ShoppingCart, Sun, Moon, Menu, LogOut, User } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import Image from "next/image";
+import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
     const { theme, setTheme } = useTheme();
@@ -14,6 +15,7 @@ export default function Navbar() {
     const [cartCount] = useState(0);
     const pathname = usePathname();
     const { data: session, status } = useSession();
+    const { totalItems } = useCart();
 
     useEffect(() => {
         setMounted(true);
@@ -72,8 +74,8 @@ export default function Navbar() {
                             <Link
                                 href={link.href}
                                 className={`font-medium transition-colors ${pathname === link.href
-                                        ? "text-primary font-semibold"
-                                        : "hover:text-primary"
+                                    ? "text-primary font-semibold"
+                                    : "hover:text-primary"
                                     }`}
                             >
                                 {link.label}
@@ -100,9 +102,14 @@ export default function Navbar() {
                 <Link href="/cart" className="btn btn-ghost btn-circle">
                     <div className="indicator">
                         <ShoppingCart size={20} />
-                        {cartCount > 0 && (
+                        {/* {cartCount > 0 && (
                             <span className="badge badge-sm badge-primary indicator-item">
                                 {cartCount}
+                            </span>
+                        )} */}
+                        {totalItems > 0 && (
+                            <span className="badge badge-sm badge-primary indicator-item">
+                                {totalItems}
                             </span>
                         )}
                     </div>
@@ -151,7 +158,7 @@ export default function Navbar() {
                             </ul>
                         </div>
                     ) : (
-                        
+
                         <Link href="/login" className="btn btn-primary btn-sm">
                             Login
                         </Link>

@@ -5,6 +5,7 @@ import "./globals.css";
 import Footer from "@/components/shared/Footer";
 import Navbar from "@/components/shared/Navbar";
 import QueryProvider from "@/components/shared/QueryProvider";
+import { Toaster } from "react-hot-toast";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -25,6 +26,7 @@ export default function RootLayout({
       <body className={geist.className}>
         <QueryProvider>
           <ThemeProvider>
+            <Toaster position="top-right" />
             <div className="min-h-screen flex flex-col text-base-content">
               <Navbar />
               <main className="flex-1 bg-base-300">{children}</main>

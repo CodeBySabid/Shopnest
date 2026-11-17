@@ -1,5 +1,6 @@
 "use client";
 
+import { CartProvider } from "@/context/CartContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "next-auth/react";
 import { useState } from "react";
@@ -23,7 +24,9 @@ export default function QueryProvider({
   return (
     <SessionProvider>
       <QueryClientProvider client={queryClient}>
-        {children}
+        <CartProvider>
+          {children}
+        </CartProvider>
       </QueryClientProvider>
     </SessionProvider>
   );
