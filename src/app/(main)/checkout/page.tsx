@@ -4,6 +4,7 @@
 import { useCart } from "@/context/CartContext";
 import axiosPublic from "@/lib/axios";
 import { useSession } from "next-auth/react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -131,6 +132,46 @@ export default function CheckoutPage() {
                         )}
                     </button>
                 </form>
+            </div>
+
+            <div className="lg:col-span-1">
+                <div className="card bg-base-100 shadow-md p-6 sticky top-20">
+                    <h3 className="text-xl font-bold mb-4">Your Order</h3>
+
+                    <div className="space-y-3">
+                        {cartItems.map((item) => (
+                            <div key={item._id} className="flex gap-3 items-center">
+                                <div className="relative w-12 h-12 bg-base-200 rounded-lg overflow-hidden shrink-0">
+                                    <Image src={item.image} alt={item.name} fill className="object-contain p-1" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                    <p className="text-sm font-medium line-clamp-1">{item.name}</p>
+                                    <p className="text-xs text-base-content/60">Qty: {item.quantity}</p>
+                                </div>
+                                <p className="text-sm font-semibold">
+                                    ${(item.price * item.quantity).toFixed(2)}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="divider my-3"></div>
+
+                    <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                            <span className="text-base-content/60">Subtotal</span>
+                            <span>${totalPrice.toFixed(2)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span className="text-base-content/60">Shipping</span>
+                            <span>{shipping === 0 ? "FREE" : `$${shipping.toFixed(2)}`}</span>
+                        </div>
+                        <div className="flex justify-between font-bold text-lg pt-2">
+                            <span>Total</span>
+                            <span className="text-primary">${grandTotal.toFixed(2)}</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     )
